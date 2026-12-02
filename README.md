@@ -132,7 +132,7 @@ circulating_supply_client = CirculatingSupplyClient(
 )
 
 circulating_supply = circulating_supply_client.send.arc62_get_circulating_supply(
-    args=Arc62GetCirculatingSupplyArgs(asset_id=774667379),
+    args=Arc62GetCirculatingSupplyArgs(asset_id=778769208),
 ).abi_return
 ```
 
