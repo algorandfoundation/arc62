@@ -85,7 +85,7 @@ BACKWARD_METADATA_FLAGS = MetadataFlags(
 DEPRECATED_BY = 0
 
 
-def _arc3_metadata_json(app_id: int) -> dict[str, object]:
+def _metadata_json(app_id: int) -> dict[str, object]:
     return {
         "name": ASA_NAME,
         "description": "ASA with ARC-62 Circulating Supply",
@@ -298,7 +298,7 @@ def deploy() -> None:
     logger.info("Uploading ARC-3 metadata on the ASA Metadata Registry...")
     asa_metadata = AssetMetadata.from_json(
         asset_id=arc3_asset_id,
-        json_obj=_arc3_metadata_json(circulating_supply_client.app_id),
+        json_obj=_metadata_json(circulating_supply_client.app_id),
         flags=METADATA_FLAGS,
         deprecated_by=DEPRECATED_BY,
         arc3_compliant=METADATA_FLAGS.irreversible.arc3,
@@ -310,6 +310,7 @@ def deploy() -> None:
     )
     metadata = registry_client.read.get_asset_metadata(asset_id=arc3_asset_id)
     logger.info(f"ARC-89 ASA Metadata: {metadata.json}")
+    logger.info(f"ARC-89 Circulating Supply App ID: {metadata.arc62_app_id}")
 
     _opt_in_and_transfer(
         algorand=algorand,
@@ -406,10 +407,10 @@ def deploy() -> None:
         )
     )
 
-    logger.info("Uploading ARC-3 metadata on the ASA Metadata Registry...")
+    logger.info("Uploading ARC-62 metadata on the ASA Metadata Registry...")
     asa_metadata = AssetMetadata.from_json(
         asset_id=arc2_asset_id,
-        json_obj=_arc3_metadata_json(circulating_supply_client.app_id),
+        json_obj=_metadata_json(circulating_supply_client.app_id),
         flags=BACKWARD_METADATA_FLAGS,
         deprecated_by=DEPRECATED_BY,
         arc3_compliant=BACKWARD_METADATA_FLAGS.irreversible.arc3,
@@ -421,6 +422,7 @@ def deploy() -> None:
     )
     metadata = registry_client.read.get_asset_metadata(asset_id=arc2_asset_id)
     logger.info(f"ARC-89 ASA Metadata: {metadata.json}")
+    logger.info(f"ARC-89 Circulating Supply App ID: {metadata.arc62_app_id}")
 
     arc2_circulating_supply = _set_label_and_get_circulating_supply(
         circulating_supply_client=circulating_supply_client,
