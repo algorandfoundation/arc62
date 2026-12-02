@@ -274,10 +274,10 @@ trio = ["trio (>=0.32.0)"]
 
 [[package]]
 name = "asa-metadata-registry"
-version = "0.7.0"
+version = "2.0.0"
 description = "ASA Metadata Registry (ARC-89) reference implementation and SDK"
 optional = false
-python-versions = ">=3.10,<4"
+python-versions = ">=3.12,<4"
 groups = ["main"]
 files = []
 develop = false
@@ -288,8 +288,8 @@ algokit-utils = ">=4.2.3,<5.0.0"
 [package.source]
 type = "git"
 url = "https://github.com/algorandfoundation/arc89.git"
-reference = "v1.0.0"
-resolved_reference = "c4f045170b049ac97fc65c99cbb6b28be76ccdda"
+reference = "v2.0.0"
+resolved_reference = "4a1a23bc0ec172d32792d984bb878a263052eb84"
 
 [[package]]
 name = "ast-serialize"
@@ -3176,4 +3176,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "982a4fd78123cc621f18ef1bf223637f7ca3bf087845b50a415853fdc2adef99"
+content-hash = "20e2e31ef27b79f49ec44c273462543f172c15516d8d49d512633ada15610d7c"
