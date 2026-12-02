@@ -303,10 +303,30 @@ circulating_supply_client.send.delete_config(
 ### Discovery
 
 To let clients find the Circulating Supply App for an ASA, link the App ID to the
-ASA as described in the ARC-62 specification. The [deploy script](smart_contracts/circulating_supply/deploy_config.py)
-shows end-to-end examples of both the ARC-3 metadata (stored on the
-[ARC-89](https://github.com/algorandfoundation/arc89) ASA Metadata Registry) and
-the ARC-2 note (backward compatibility) discovery methods.
+ASA as described in the ARC-62 specification:
+
+- **Asset Metadata**: store the App ID as `properties.arc-62.application-id` in
+  the Asset Metadata on the [ARC-89](https://github.com/algorandfoundation/arc89)
+  ASA Metadata Registry and set its ARC-62 flag. ARC-3 compliance is not required.
+- **ARC-2 note** (backward compatibility): publish `arc62:j{"application-id":<app-id>}`
+  as the note of an `AssetConfig` transaction.
+
+The Asset Metadata takes precedence over the ARC-2 note only if it declares the
+App (ARC-62 flag set and valid App ID); otherwise the note still applies (see
+[ARC-89](https://github.com/algorandfoundation/ARCs/blob/main/ARCs/arc-0089.md#asset-metadata-discovery)).
+
+Clients read the App ID declared by the Asset Metadata with the registry SDK:
+
+```python
+from asa_metadata_registry import AsaMetadataRegistry
+
+registry = AsaMetadataRegistry.for_network("testnet", algod=algorand.client.algod)
+record = registry.read.get_asset_metadata(asset_id=asset_id)
+app_id = record.arc62_app_id  # None if the Asset Metadata does not declare the App
+```
+
+The [deploy script](smart_contracts/circulating_supply/deploy_config.py) shows
+end-to-end examples of both methods.
 
 ## Development
 
